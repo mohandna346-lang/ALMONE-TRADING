@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أساسيات التداول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F3EC; --ink: #13212E; --muted: #5E6B76; --rule: #D9D3C5;
+    --teal: #1F6F62; --teal-soft: #DCEBE7; --warn: #A4402F;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #121A21; --ink: #EDE9DF; --muted: #A0ABB4; --rule: #2C3A45;
+      --teal: #6FC2B1; --teal-soft: #1B3430; --warn: #E08A78; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.8; font-size: 17px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 20px 64px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 16px; margin-bottom: 20px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; font-weight: 700; }
+  .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  .notice { border-inline-start: 4px solid var(--warn); padding: 10px 14px; margin: 0 0 28px;
+    font-size: 0.92rem; color: var(--muted); }
+  .topics { list-style: none; padding: 0; margin: 0; }
+  .topics li { border-bottom: 1px solid var(--rule); }
+  .topics button, .back, .opt, .btn { all: unset; box-sizing: border-box; cursor: pointer; }
+  .topics button { display: flex; justify-content: space-between; align-items: center;
+    width: 100%; padding: 16px 4px; font-size: 1.05rem; }
+  .topics button:focus-visible, .back:focus-visible, .opt:focus-visible, .btn:focus-visible,
+  .lesson-list button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .progress { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+  .bar { height: 6px; background: var(--rule); margin-bottom: 8px; }
+  .bar span { display: block; height: 100%; background: var(--teal); width: 0; transition: width .4s ease; }
+  .back { color: var(--teal); font-weight: 600; margin-bottom: 20px; display: inline-block; }
+  h2 { font-size: 1.35rem; margin: 0 0 12px; }
+  .intro { color: var(--muted); margin: 0 0 20px; }
+  .lesson-list { list-style: none; padding: 0; margin: 0 0 24px; }
+  .lesson-list li { border-bottom: 1px solid var(--rule); }
+  .lesson-list button { all: unset; box-sizing: border-box; cursor: pointer; display: flex;
+    justify-content: space-between; align-items: center; width: 100%; padding: 14px 4px; }
+  .done-mark { color: var(--teal); font-size: 0.9rem; }
+  .body p { margin: 0 0 14px; }
+  .body ul { padding-inline-start: 20px; margin: 0 0 14px; }
+  .key { background: var(--teal-soft); padding: 12px 16px; margin: 18px 0; }
+  .quiz { margin-top: 28px; border-top: 2px solid var(--ink); padding-top: 20px; }
+  .q { font-weight: 600; margin: 0 0 10px; }
+  .opt { display: block; width: 100%; padding: 10px 14px; margin-bottom: 8px; border: 1px solid var(--rule); }
+  .opt:hover { border-color: var(--ink); }
+  .opt.right { border-color: var(--teal); background: var(--teal-soft); }
+  .opt.wrong { border-color: var(--warn); }
+  .feedback { font-size: 0.93rem; margin: 6px 0 18px; min-height: 1.4em; color: var(--muted); }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); padding: 10px 22px;
+    font-weight: 600; margin-top: 10px; }
+  .result { font-size: 1.05rem; margin-top: 16px; }
+  footer { margin-top: 48px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
+  .intro-screen { min-height: 70vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; }
+  .intro-motto { font-size: 1.5rem; font-weight: 700; line-height: 2; margin: 0; min-height: 4em; max-width: 520px; }
+  .intro-motto::after { content: "|"; color: var(--teal); margin-inline-start: 2px; animation: blink 1s steps(2) infinite; }
+  .intro-motto.typed::after { content: ""; }
+  @keyframes blink { 50% { opacity: 0; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro" class="intro-screen">
+    <p class="intro-motto" id="introMotto"></p>
+  </section>
+
+  <section id="home" hidden>
+    <header>
+      <h1>أساسيات التداول</h1>
+      <p class="sub">تعلّم الفوركس خطوة بخطوة، مع اختبار بعد الدروس</p>
+    </header>
+    <p class="notice">
+      المحتوى تعليمي فقط وليس نصيحة مالية، ولا يوصي بشراء أو بيع أي أداة استثمارية.
+      التداول يحمل خسارة محتملة لرأس المال، فلا تستثمر إلا ما تستطيع خسارته.
+    </p>
+    <ul class="topics" id="topicList"></ul>
+  </section>
+
+  <section id="topic" hidden>
+    <button class="back" data-home>← العودة للرئيسية</button>
+    <h2 id="topicTitle"></h2>
+    <p class="intro" id="topicIntro"></p>
+    <div class="progress" id="progressText"></div>
+    <div class="bar"><span id="progressBar"></span></div>
+    <ul class="lesson-list" id="lessonList"></ul>
+  </section>
+
+  <section id="lesson" hidden>
+    <button class="back" data-topic>← العودة للدروس</button>
+    <h2 id="lessonTitle"></h2>
+    <div class="body" id="lessonBody"></div>
+    <div class="quiz" id="quizBox">
+      <p class="q muted" style="font-weight:500">اختبار قصير</p>
+      <div id="quizArea"></div>
+      <div class="result" id="quizResult" hidden></div>
+    </div>
+  </section>
+
+  <footer>التقدم يُحفظ خلال هذه الجلسة فقط. إذا أغلقت الصفحة يبدأ من جديد.</footer>
+</div>
+
+<script>
+const TOPICS = [
+  {
+    id: "forex",
+    title: "أساسيات التداول الفوركس للمبتدئين",
+    intro: "الفوركس هو تداول العملات مقابل بعضها. اختر درساً وابدأ.",
+    lessons: [
+      { title: "ماهي التطبيقات التي تحتاجها",
+        body: `<p><b>أهم تطبيقات التداول للمبتدئين</b></p>
+               <img src="images/apps.jpg" alt="أهم تطبيقات التداول للمبتدئين" style="width:100%;height:auto;margin:8px 0 18px;">
+               <p>ثلاثة تطبيقات أساسية تحتاجها كل يوم.</p>
+               <p><b>1. تطبيق Investing.com</b><br>الأخبار والمفكرة الاقتصادية</p>
+               <ul><li>متابعة الأخبار الاقتصادية العاجلة</li>
+               <li>المفكرة الاقتصادية لتجنب أوقات التقلبات</li>
+               <li>أسعار مباشرة للعملات والسلع والمؤشرات</li></ul>
+               <p><b>دور التطبيق:</b> عيونك على السوق والأخبار</p>
+               <p><b>2. تطبيق TradingView</b><br>التحليل الفني والرسوم البيانية</p>
+               <ul><li>أفضل منصة لرسم الشارت وقراءة الشموع</li>
+               <li>أدوات تحليل فني ومؤشرات متكاملة</li>
+               <li>حساب تجريبي (Paper Trading) للتدريب مجاناً</li></ul>
+               <p><b>دور التطبيق:</b> طاولة التخطيط والتحليل</p>
+               <p><b>3. تطبيق MetaTrader 5 (MT5)</b><br>تنفيذ الصفقات وإدارة الحساب</p>
+               <ul><li>فتح وإغلاق الصفقات بلمسة واحدة</li>
+               <li>إدارة الأوامر (وقف الخسارة وجني الأرباح)</li>
+               <li>فتح حساب تجريبي (Demo) لتنفيذ صفقات آمنة</li></ul>
+               <p><b>دور التطبيق:</b> غرفة التنفيذ والصفقات</p>
+               <div class="key"><b>الروتين اليومي:</b> أخبار Investing ← تحليل TradingView ← تنفيذ MT5</div>`,
+        quiz: null },
+      { title: "شرح تطبيق MetaTrader 5",
+        body: `<p>MetaTrader 5 منصة تداول تستخدمها كثير من شركات الوساطة. تعرض الرسوم البيانية، وتتيح متابعة الأسعار، وتنفيذ الأوامر، واختبار الاستراتيجيات.</p>
+               <ul><li><b>نافذة الرسم البياني (Chart):</b> تعرض الشموع، وتغيّر منها الفريم.</li>
+               <li><b>نافذة المراقبة (Market Watch):</b> قائمة الأزواج اللي تتابعها وأسعارها.</li>
+               <li><b>نافذة الصفقات (Trade):</b> تفتح منها الشراء والبيع، وتحدد وقف الخسارة.</li>
+               <li><b>نافذة الحساب (Toolbox):</b> تعرض الصفقات المفتوحة والأرباح والخسائر.</li></ul>
+               <div class="key">ابدأ دائماً بالحساب التجريبي، ولا تتداول بأموال حقيقية قبل أن تفهم المنصة.</div>`,
+        quiz: null },
+      { title: "شرح اللوت واللوت المناسب لرصيدك",
+        body: `<p>اللوت هو حجم الصفقة. كل لوت كامل يعادل 100,000 وحدة من العملة الأساسية، وفيه أحجام أصغر:</p>
+               <ul><li><b>لوت كامل (1.00):</b> قيمة الحركة فيه كبيرة جداً للمبتدئ.</li>
+               <li><b>ميني (0.10):</b> ربع حجم اللوت الكامل تقريباً في القيمة، أي 10,000 وحدة.</li>
+               <li><b>مايكرو (0.01):</b> أصغر حجم، أي 1,000 وحدة، وهو الأنسب للبداية.</li></ul>
+               <p>القاعدة: اختر اللوت بحيث تكون خسارتك المحتملة في الصفقة نسبة صغيرة من رصيدك، مثل 1 إلى 2 بالمئة.</p>
+               <div class="key">مثال تقريبي: رصيد 500 دولار، ونسبة مخاطرة 2% يعني 10 دولار كحد أقصى للخسارة. إذا كان وقف الخسارة 20 نقطة، وقيمة النقطة في المايكرو حوالي 0.10 دولار، فحجم 0.05 لوت يعطيك خسارة قريبة من 10 دولار. تأكد من قيمة النقطة عند وسيطك، لأنها تختلف.</div>`,
+        quiz: [
+          { q: "ماذا يمثل اللوت؟", options: ["عدد الصفقات اليومية", "حجم الصفقة", "نسبة الربح"], answer: 1 },
+          { q: "أي حجم هو الأنسب للمبتدئ عادةً؟", options: ["لوت كامل", "ميني", "مايكرو"], answer: 2 } ] },
+      { title: "ماهي الشموع والفريمات",
+        body: `<p>الشمعة اليابانية تعرض حركة السعر خلال فترة محددة، وفيها أربعة أسعار: الافتتاح، والإغلاق، والأعلى، والأدنى.</p>
+               <ul><li>إذا كان الإغلاق أعلى من الافتتاح، تكون الشمعة خضراء غالباً، وتعني ارتفاعاً في الفترة.</li>
+               <li>إذا كان الإغلاق أقل من الافتتاح، تكون حمراء غالباً، وتعني انخفاضاً.</li></ul>
+               <p>الفريم هو المدة الزمنية التي تمثلها كل شمعة. فريم دقيقة يعني كل شمعة دقيقة، وفريم يومي يعني كل شمعة يوم كامل.</p>
+               <ul><li>الفريمات القصيرة تعرض تفاصيل أكثر لكنها أكثر تشويشاً.</li>
+               <li>الفريمات الطويلة تعطي صورة أوضح عن الاتجاه العام.</li></ul>
+               <div class="key">الشمعة تصف ما حدث في الماضي، ولا تعني التنبؤ بما سيحدث. وقد يبدو السعر صاعداً في فريم ونازلاً في آخر، لذلك انظر لأكثر من فريم.</div>`,
+        quiz: [
+          { q: "إذا كان الإغلاق أعلى من الافتتاح، ماذا تعني الشمعة عادةً؟", options: ["انخفاض في الفترة", "ارتفاع في الفترة", "لا يوجد تداول"], answer: 1 },
+          { q: "أي فريم يعطي صورة أوضح عن الاتجاه العام؟", options: ["فريم دقيقة", "فريم يومي أو أسبوعي", "كلها تعطي نفس الصورة"], answer: 1 } ] }
+    ]
+  }
+];
+
+const done = new Set();
+const $ = (id) => document.getElementById(id);
+const views = { intro: $("intro"), home: $("home"), topic: $("topic"), lesson: $("lesson") };
+let currentTopic = null;
+
+function show(name) {
+  for (const k in views) views[k].hidden = k !== name;
+  window.scrollTo(0, 0);
+}
+
+function renderHome() {
+  const ul = $("topicList");
+  ul.innerHTML = "";
+  const tg = document.createElement("li");
+  tg.innerHTML = `<a href="https://t.me/allalm_mhzwr" target="_blank" rel="noopener noreferrer"
+    style="display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:1.05rem;color:var(--ink);text-decoration:none;">
+    <span>تابعنا على تيليجرام</span><span class="muted">←</span></a>`;
+  ul.appendChild(tg);
+  TOPICS.forEach((t) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.innerHTML = `<span>${t.title}</span><span class="muted">←</span>`;
+    btn.addEventListener("click", () => openTopic(t.id));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  show("home");
+}
+
+function openTopic(id) {
+  currentTopic = TOPICS.find((t) => t.id === id);
+  $("topicTitle").textContent = currentTopic.title;
+  $("topicIntro").textContent = currentTopic.intro;
+  renderTopicLessons();
+  show("topic");
+}
+
+function renderTopicLessons() {
+  const t = currentTopic;
+  const ul = $("lessonList");
+  ul.innerHTML = "";
+  t.lessons.forEach((l, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    const key = t.id + ":" + i;
+    btn.innerHTML = `<span>${i + 1}. ${l.title}</span>` +
+      (done.has(key) ? `<span class="done-mark">✓ مكتمل</span>` : `<span class="muted">←</span>`);
+    btn.addEventListener("click", () => openLesson(i));
+    li.appendChild(btn);
+    ul.appendChild(li);
+  });
+  const doneCount = t.lessons.filter((l, i) => done.has(t.id + ":" + i)).length;
+  const pct = Math.round((doneCount / t.lessons.length) * 100);
+  $("progressBar").style.width = pct + "%";
+  $("progressText").textContent = `أنجزت ${doneCount} من ${t.lessons.length} دروس`;
+}
+
+function openLesson(i) {
+  const l = currentTopic.lessons[i];
+  $("lessonTitle").textContent = l.title;
+  $("lessonBody").innerHTML = l.body;
+  $("quizResult").hidden = true;
+  const box = $("quizBox");
+  if (l.quiz) {
+    box.hidden = false;
+    renderQuiz(i);
+  } else {
+    box.hidden = true;
+    done.add(currentTopic.id + ":" + i);
+  }
+  show("lesson");
+}
+
+function renderQuiz(i) {
+  const questions = currentTopic.lessons[i].quiz;
+  const area = $("quizArea");
+  area.innerHTML = "";
+  let score = 0, answered = 0;
+
+  questions.forEach((item) => {
+    const wrap = document.createElement("div");
+    const qEl = document.createElement("p");
+    qEl.className = "q";
+    qEl.textContent = item.q;
+    wrap.appendChild(qEl);
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+
+    item.options.forEach((opt, idx) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = opt;
+      b.addEventListener("click", () => {
+        if (wrap.dataset.locked) return;
+        wrap.dataset.locked = "1";
+        wrap.querySelectorAll(".opt")[item.answer].classList.add("right");
+        if (idx === item.answer) {
+          score++;
+          fb.textContent = "إجابة صحيحة.";
+        } else {
+          b.classList.add("wrong");
+          fb.textContent = "ليست الإجابة الصحيحة. راجع الدرس وحاول مرة أخرى.";
+        }
+        answered++;
+        if (answered === questions.length) showResult(i, score, questions.length);
+      });
+      wrap.appendChild(b);
+    });
+    wrap.appendChild(fb);
+    area.appendChild(wrap);
+  });
+}
+
+function showResult(i, score, total) {
+  const r = $("quizResult");
+  r.hidden = false;
+  r.innerHTML = "";
+  if (score === total) {
+    done.add(currentTopic.id + ":" + i);
+    r.textContent = `أحسنت، أجبت على ${score} من ${total} بشكل صحيح. تم إكمال الدرس.`;
+  } else {
+    r.textContent = `أجبت على ${score} من ${total}. الدرس لن يُحسب مكتملاً حتى تجيب على الأسئلة كلها بشكل صحيح.`;
+    const retry = document.createElement("button");
+    retry.className = "btn";
+    retry.textContent = "أعد الاختبار";
+    retry.addEventListener("click", () => { r.hidden = true; renderQuiz(i); });
+    r.appendChild(document.createElement("br"));
+    r.appendChild(retry);
+  }
+}
+
+document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", renderHome));
+document.querySelectorAll("[data-topic]").forEach((b) => b.addEventListener("click", () => {
+  renderTopicLessons();
+  show("topic");
+}));
+
+function startIntro() {
+  const motto = "كل خسارة درس، وكل شمعة فرصة.. لا تستسلم.";
+  const el = $("introMotto");
+  let i = 0;
+  show("intro");
+  const timer = setInterval(() => {
+    i++;
+    el.textContent = motto.slice(0, i);
+    if (i >= motto.length) {
+      clearInterval(timer);
+      el.classList.add("typed");
+      setTimeout(renderHome, 1200);
+    }
+  }, 110);
+}
+
+startIntro();
+</script>
+</body>
+</html>
